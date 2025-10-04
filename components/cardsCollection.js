@@ -15,7 +15,7 @@ export const CardsCollection = () => {
       : cardsExplore.filter((card) => card.category === category);
 
   return (
-    <div className="flex flex-col space-y-4 my-10">
+    <div className="flex flex-col space-y-4 my-10" id="women">
       <h1 className="text-3xl font-bold text-center">
         Explore Our Latest Collection
       </h1>

@@ -6,8 +6,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 export default function Home() {
   return (
-   <section className='w-full'>
-     <div className='w-full px-4 my-32 bg-[#dbd5d56f] p-2 rounded-lg'>
+   <section className='w-full px-6' id='home'>
+    <div className='w-full px-4 my-32 bg-[#dbd5d56f] p-2 rounded-lg'>
     <div className="w-full flex items-center gap-4  ">
        <div className="flex flex-col w-1/4">
          <div className="flex flex-col w-full">
@@ -36,7 +36,7 @@ export default function Home() {
         </span>
       </div>
     </div>
-     <div className="flex justify-between items-end w-full px-2">
+     <div className="md:flex hidden justify-between items-end w-full px-2">
           <h2 className="text-xl text-gray-500 uppercase">2025-present</h2>
 
           <div className="rounded-4xl bg-white text-black p-2 flex gap-2 items-center w-40">

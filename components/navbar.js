@@ -1,30 +1,45 @@
 "use client";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Search, Heart, Store, User, Menu, X } from "lucide-react";
 
 const navlinks = [
-  { name: "Men", href: "/" },
-  { name: "Woman", href: "/women" },
-  { name: "Children", href: "/children" },
-  { name: "New Collection", href: "/new" },
-  { name: "About", href: "/about" },
+  { name: "Men", href: "#home" },
+  { name: "Woman", href: "#women" },
+  { name: "Children", href: "#children" },
+  { name: "New Collection", href: "#new" },
+  { name: "About", href: "#about" },
 ];
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScroll, setIsScroll] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScroll(true);
+      } else {
+        setIsScroll(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const handleclick = () => {
     setIsOpen(!isOpen);
   };
 
   return (
-    <div className="w-full relative px-6 flex gap-3 items-center">
-      <div className="w-full md:flex hidden gap-12 items-center">
+    <div className={`w-full fixed top-0 left-0 px-6 py-3 z-50 flex gap-3 items-center ${isScroll? "bg-[#a19f9fcc]": "bg-transparent"}`} >
+      <div
+        className="w-full md:flex hidden gap-12 items-center "
+      >
         {navlinks.map((items, index) => (
           <div
             key={index}
-            className="rounded-2xl px-2 text-center text-black bg-amber-50 hover:bg-amber-200 transition ease-in duration-300 text-xl py-2"
+            className="rounded-2xl  px-2 text-center text-black font-bold cursor-pointer hover:bg-amber-200 transition ease-in duration-300 text-xl py-2"
           >
             <Link href={items.href}>{items.name} </Link>
           </div>

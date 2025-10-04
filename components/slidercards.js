@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export const Slidercards = () => {
 
-    const visibleCards = 2 // nombre de cartes visibles en même temps
+    const visibleCards = 2 ;
     const [curr, setCurr] = useState(0)
 
     const prev = () => {
@@ -23,6 +23,8 @@ export const Slidercards = () => {
 
     const totalPages=Math.ceil(sliderCards.length/visibleCards);
     const currentPage=Math.floor(curr/visibleCards)+1;
+
+    
     return (
         <div className='my-10 w-full flex flex-col items-center'>
             <h1 className='text-3xl font-bold text-center uppercase'>Explore Our Latest Collection</h1>
