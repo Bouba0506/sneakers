@@ -19,7 +19,7 @@ export const CardsCollection = () => {
       <h1 className="text-3xl font-bold text-center">
         Explore Our Latest Collection
       </h1>
-      <form className="flex items-center w-2/3 justify-between">
+      <form className="flex flex-wrap  items-center md:w-2/3 gap-4">
         {[
           { id: "all", label: "All Arrivals" },
           { id: "popular", label: "Popular" },
@@ -41,7 +41,7 @@ export const CardsCollection = () => {
         ))}
       </form>
       {/* card items */}
-      <div className="grid md:grid-cols-4 grid-cols-1 gap-6">
+      <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 gap-6 md:mx-0 mx-auto">
         {filtercards.map((card, index) => (
           <div
             key={index}

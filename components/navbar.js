@@ -44,7 +44,7 @@ export const Navbar = () => {
             <Link href={items.href}>{items.name} </Link>
           </div>
         ))}
-        <div className="flex relative items-center bg-amber-50 p-3 rounded-3xl">
+        <div className="lg:flex hidden relative items-center bg-amber-50 p-3 rounded-3xl">
           <input
             type="text"
             placeholder="Search"
@@ -54,7 +54,7 @@ export const Navbar = () => {
             <Search className="w-4 h-4 text-black" />
           </div>
         </div>
-        <div className="flex justify-between gap-4 items-center">
+        <div className="lg:flex hidden justify-between gap-4 items-center">
           <div className="w-8 h-8 rounded-4xl flex items-center justify-center bg-amber-50 p-1">
             <Heart className="w-4 h-4 text-black" />
           </div>

@@ -7,21 +7,23 @@ import Image from 'next/image';
 export default function Home() {
   return (
    <section className='w-full px-6' id='home'>
-    <div className='w-full px-4 my-32 bg-[#dbd5d56f] p-2 rounded-lg'>
-    <div className="w-full flex items-center gap-4  ">
-       <div className="flex flex-col w-1/4">
+    <div className='w-full px-4 md:my-32 my-10 bg-[#dbd5d56f] p-2 rounded-lg'>
+    <div className="w-full flex items-center">
+       <div className='grid md:grid-cols-2 grid-cols-1 items-center'>
+        <div className="flex flex-col  lg:w-1/4">
          <div className="flex flex-col w-full">
           <h1 className="text-xl font-bold text-black">AIR FORCE</h1>
           <h2 className="text-xl text-gray-500 uppercase">sky striker</h2>
           <h2 className="text-xl text-gray-500 uppercase">aero step</h2>
          </div>
        </div>
-       <div className='relative flex w-[600px]  h-[300px] items-center gap-8'>
+       <div className='relative  lg:w-[600px] md:-ml-32 ml-0  h-[300px]'>
         <Image src={Design2} alt='jordan'  className='w-full h-[300px] object-contain  ' />
       
        </div>
+       </div>
        {/* minu slider */}
-      <div className='flex flex-col items-center w-1/3 mt-40  space-y-2'>
+      <div className='lg:flex flex-col hidden items-center w-1/3 mt-40  space-y-2'>
         {/* arrow */}
         <div className='flex gap-2 items-center'>
           <div className='w-8 h-8 flex items-center justify-center rounded-full bg-white'>

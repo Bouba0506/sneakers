@@ -27,8 +27,8 @@ export const Companies = () => {
   return (
     <div className='w-full flex flex-col space-y-4 justify-center' id='new'>
         <h1 className='text-2xl font-bold text-black text-center'>Trusted By Top Companies</h1>
-        <div className='w-full flex justify-center flex-wrap items-center'>
-            <div className='grid md:grid-cols-4 grid-cols-2 gap-4 w-full'>
+        
+            <div className='grid lg:grid-cols-4 md:grid-cols-3 grid-cols-1 gap-4 md:mx-0 mx-auto '>
             {
                 logolist.map((logo,index)=>(
                     <div key={index} className='relative w-[200px] h-[90px] bg-[#dbd5d56f] rounded-xl p-4 '>
@@ -37,14 +37,14 @@ export const Companies = () => {
                 ))
             }
         </div>
-        </div>
+      
         {/*cards Explore  */}
         <CardsCollection/>
 
         {/* Politics and Support */}
-      <div className="flex flex-col my-10 gap-4 items-center">
+      <div className="flex w-full flex-col my-10 gap-4 items-center">
         <h1 className="text-4xl font-bold ">We Support By</h1>
-        <div className="flex items-center gap-4">
+        <div className="grid md:grid-cols-2 grid-cols-1 w-full items-center gap-4">
           {
             support.map((supp,port)=>(
           <div key={port} className="bg-[#e3e3e3] rounded-xl p-2 flex flex-col items-center gap-2">

@@ -1,13 +1,26 @@
 "use client"
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { sliderCards } from './constant'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export const Slidercards = () => {
 
-    const visibleCards = 2 ;
+    const [visibleCards,setVisibleCards]=useState(2);
     const [curr, setCurr] = useState(0)
+
+useEffect(()=>{
+    const handleResize=()=>{
+        if(window.innerWidth<768){
+        setVisibleCards(1);
+    }else{
+        setVisibleCards(2);
+    }
+    };
+    window.addEventListener('resize',handleResize);
+    return ()=> window.removeEventListener('resize',handleResize);
+},[]);
+
 
     const prev = () => {
         setCurr((curr) =>
@@ -46,7 +59,7 @@ export const Slidercards = () => {
                 >
                     {
                         sliderCards.map((card, index) => (
-                            <div key={index} className='flex-none w-1/2 p-3'>
+                            <div key={index} className={`flex-none w-1/2 p-3 ${visibleCards===1 ? 'w-full':'w-1/2' }`} >
                                
                                 <div className='relative w-full h-[300px] rounded-xl overflow-hidden'>
                                     <Image src={card.imgitems} alt='imgcoll' className='w-full h-full object-cover'/>
